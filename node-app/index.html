@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DownTube Downloader</title>
-    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <div class="container">
         <h1>Down<span>Tube</span> Downloader</h1>
-        
+
         <div class="input-group">
             <label for="videoURL">YouTube Video URL</label>
             <input type="text" id="videoURL" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
@@ -23,68 +21,87 @@
                 <option value="1080p">1080p (Full HD - Best Quality)</option>
                 <option value="720p">720p (HD - Standard)</option>
                 <option value="480p">480p (SD - Data Saver)</option>
-                <option value="audio">Audio Only (M4A/MP3 Music)</option>
+                <option value="audio">Audio Only (M4A Music)</option>
             </select>
         </div>
 
-        <button onclick="startDownload()">Download Now</button>
-        
+        <button type="button" onclick="startDownload()">Download Now</button>
+
         <div class="info-text" id="statusMessage"></div>
     </div>
-    <div id="file-gallery" style="margin-top: 30px; color: white;">
-    <h3> Completed Downloads</h3>
-    <ul id="file-list" style="list-style: none; padding: 0;">
-        </ul>
-    <button onclick="loadFiles()" style="padding: 10px; cursor: pointer;">Refresh List</button>
-</div>
+
+    <div class="container gallery" id="file-gallery">
+        <h3>Completed Downloads</h3>
+        <ul id="file-list"></ul>
+        <button type="button" onclick="loadFiles()">Refresh List</button>
+    </div>
 
     <script>
         function startDownload() {
-            const url = document.getElementById('videoURL').value;
+            const url = document.getElementById('videoURL').value.trim();
             const quality = document.getElementById('videoQuality').value;
             const status = document.getElementById('statusMessage');
 
-            if(!url) {
-                alert("Please enter a valid YouTube video URL.");
+            if (!url) {
+                alert('Please enter a valid YouTube video URL.');
                 return;
             }
-            
-            status.innerHTML = "⏳ Starting download process...";
 
-           
-            const loadingLink = `http://localhost:4000/start?url=${encodeURIComponent(url)}&quality=${quality}`;
-            
-           
+            status.textContent = 'Starting download process...';
+
+            const loadingLink = `/start?url=${encodeURIComponent(url)}&quality=${encodeURIComponent(quality)}`;
             window.open(loadingLink, '_blank');
 
-           
             setTimeout(() => {
-                status.innerHTML = " Processing in the new tab. Please wait...";
-            }, 3000);
+                status.textContent = 'Processing in the new tab. Click "Refresh List" once finished.';
+            }, 2000);
         }
-        function loadFiles() {
-        fetch('/list-files')
-            .then(res => res.json())
-            .then(files => {
-                const list = document.getElementById('file-list');
-                list.innerHTML = ''; 
-                
-                files.forEach(file => {
+
+        async function loadFiles() {
+            const list = document.getElementById('file-list');
+            try {
+                const res = await fetch('/list-files');
+                if (!res.ok) {
+                    throw new Error('Failed to load files');
+                }
+                const files = await res.json();
+                list.innerHTML = '';
+
+                if (files.length === 0) {
+                    const emptyItem = document.createElement('li');
+                    emptyItem.textContent = 'No completed downloads yet.';
+                    emptyItem.className = 'empty-msg';
+                    list.appendChild(emptyItem);
+                    return;
+                }
+
+                files.forEach((file) => {
                     const listItem = document.createElement('li');
-                    listItem.style.margin = "10px 0";
-                    listItem.innerHTML = `
-                        <span>🎥 ${file}</span> 
-                        <a href="/view-file/${encodeURIComponent(file)}" target="_blank" 
-                           style="color: #ff4757; margin-left: 20px; font-weight: bold;">
-                           Download/Play
-                        </a>
-                    `;
+                    listItem.className = 'file-item';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = file;
+
+                    const link = document.createElement('a');
+                    link.href = `/view-file/${encodeURIComponent(file)}`;
+                    link.target = '_blank';
+                    link.download = file;
+                    link.textContent = 'Download / Play';
+
+                    listItem.appendChild(nameSpan);
+                    listItem.appendChild(link);
                     list.appendChild(listItem);
                 });
-            });
-    }
+            } catch {
+                list.innerHTML = '';
+                const errItem = document.createElement('li');
+                errItem.textContent = 'Unable to load downloaded files.';
+                errItem.className = 'empty-msg';
+                list.appendChild(errItem);
+            }
+        }
 
-    window.onload = loadFiles;
+        window.onload = loadFiles;
     </script>
 </body>
 </html>

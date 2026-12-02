@@ -1,0 +1,36 @@
+app = "downtube-yt-downloader"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "4000"
+  DOWNLOAD_DIR = "/downloads"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+# Optional persistent volume for /downloads:
+# Run: fly volumes create downloads_data --region sin --size 3
+# Then uncomment below:
+# [[mounts]]
+#   source = "downloads_data"
+#   destination = "/downloads"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1

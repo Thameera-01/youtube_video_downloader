@@ -1,0 +1,6 @@
+node_modules/
+downloads/*.mp4
+downloads/*.m4a
+.git/
+*.exe
+.env

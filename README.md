@@ -1,20 +1,31 @@
-# 🎥 ProTube YouTube Downloader
+# DownTube YouTube Downloader
 
-A modern YouTube Video and Audio downloader built with Node.js, Express, and FFmpeg.
+A YouTube Video and Audio downloader built with Node.js (Express), Redis, a Go background worker, `yt-dlp`, and FFmpeg.
 
-## ✨ Features
-- Download 1080p, 720p, and 480p Videos.
-- High-quality Audio (M4A) extraction.
-- Professional UI with Glassmorphism effect.
-- Real-time loading animation with success notification.
+## Features
+- Download 1080p, 720p, and 480p MP4 videos.
+- Extract M4A audio.
+- Background job queue using Redis + Go worker.
+- Ready for local Docker Compose and Fly.io deployment.
 
-## 🚀 How to Run
-1. Clone the repository.
-2. Run `npm install` to install dependencies.
-3. Start the server using `node server.js`.
-4. Open `index.html` in your browser.
+## Run Locally with Docker Compose
+```bash
+docker compose up --build
+```
+Open `http://localhost:4000`.
 
-## 🛠️ Tech Stack
-- **Backend:** Node.js, Express
-- **Library:** youtube-dl-exec
-- **Processing:** FFmpeg
+## Deploy to Fly.io
+1. Install `flyctl` and sign in:
+   ```bash
+   fly auth login
+   ```
+2. Launch and deploy from this directory:
+   ```bash
+   fly launch --no-deploy
+   fly deploy
+   ```
+3. (Optional) Attach a persistent volume for `/downloads`:
+   ```bash
+   fly volumes create downloads_data --region sin --size 3
+   ```
+   Then uncomment the `[[mounts]]` section in `fly.toml` and run `fly deploy`.

@@ -3,15 +3,19 @@ body {
     background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     color: white;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    gap: 24px;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
     margin: 0;
 }
 
 .container {
     background: rgba(255, 255, 255, 0.08);
-    padding: 40px;
+    padding: 36px;
     border-radius: 20px;
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
@@ -19,7 +23,8 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.15);
     text-align: center;
     width: 100%;
-    max-width: 420px;
+    max-width: 460px;
+    box-sizing: border-box;
 }
 
 h1 {
@@ -31,6 +36,10 @@ h1 {
 
 h1 span {
     color: #ff4757;
+}
+
+h3 {
+    margin-top: 0;
 }
 
 .input-group {
@@ -80,7 +89,7 @@ button {
 
 button:hover {
     background: #ff6b81;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
 }
 
@@ -89,4 +98,42 @@ button:hover {
     font-size: 13px;
     color: #2ed573;
     min-height: 20px;
+}
+
+#file-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    text-align: left;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.file-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-item a {
+    color: #ff4757;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.empty-msg {
+    color: #dcdde1;
+    font-size: 14px;
+    text-align: center;
 }
