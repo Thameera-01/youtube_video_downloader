@@ -6,13 +6,7 @@ A YouTube Video and Audio downloader built with Node.js (Express), Redis, a Go b
 - Download 1080p, 720p, and 480p MP4 videos.
 - Extract M4A audio.
 - Background job queue using Redis + Go worker.
-- Ready for local Docker Compose and Fly.io deployment.
-
-## Run Locally with Docker Compose
-```bash
-docker compose up --build
-```
-Open `http://localhost:4000`.
+- Ready for Fly.io deployment.
 
 ## Deploy to Fly.io
 1. Install `flyctl` and sign in:
